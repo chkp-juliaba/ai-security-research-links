@@ -14,10 +14,25 @@
       color: #111;
     }
     h1 { font-size: 1.6rem; margin-bottom: 2rem; }
-    ul { list-style: none; padding: 0; }
-    li { margin: 0.9rem 0; font-size: 1.1rem; }
-    a { color: #111; text-underline-offset: 3px; }
-    a:hover { color: #e5007e; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border: 1.5px solid #111;
+      border-radius: 10px;
+      color: #111;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s, transform 0.15s;
+    }
+    a::after { content: "→"; transition: transform 0.15s; }
+    a:hover, a:focus-visible { background: #111; color: #fff; }
+    a:hover::after, a:focus-visible::after { transform: translateX(4px); }
+    a:focus-visible { outline: 3px solid #e5007e; outline-offset: 2px; }
+    a:active { transform: scale(0.98); }
   </style>
 </head>
 <body>
